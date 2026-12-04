@@ -1,0 +1,288 @@
+
+mysql> create database netflix_db;
+Query OK, 1 row affected (0.242 sec)
+
+mysql> use netflix_db;
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_netflix_db |
++----------------------+
+| netflix_customers    |
++----------------------+
+1 row in set (0.099 sec)
+
+mysql> select * from netflix_customers limit 10;
++-------------+----------------+------+-----------------+--------------+----------------+------------------+-------------------+----------------+----------------+----------------+---------------------+---------------------+-------------+-------------+----------------+------------------+------------+------------------+----------------+------------------+------------------+----------------+-----------+-------------+
+| Customer_ID | Customer_Name  | Age  | Title           | Content_Type | Genre          | Country          | Subscription_Plan | Device         | Payment_Method | Account_Status |Join_Date           | Last_Watch_Date     | Watch_Hours | Monthly_Fee | Movies_Watched | Episodes_Watched | Avg_Rating | Monthly_Sessions | Download_Count | Customer_Revenue | Engagement_Score | Watch_Category | Age_Group | Active_Flag |
++-------------+----------------+------+-----------------+--------------+----------------+------------------+-------------------+----------------+----------------+----------------+---------------------+---------------------+-------------+-------------+----------------+------------------+------------+------------------+----------------+------------------+------------------+----------------+-----------+-------------+
+| CUST10927   | Customer 927   |   25 | Bridgerton      | TV Show      | Drama          | Japan            | Premium       | Gaming Console | PayPal         | Active         |2024-06-20 00:00:00 | 2024-12-21 00:00:00 |          28 |      649 |              5 |               97 |        3.6 |               11 |              3 |             7139 |          42 | Medium         | 18-25     |           1 |
+| CUST10631   | Customer 631   |   38 |    Bridgerton   | Movie        | Documentary    | Japan            | Basic       | Mobile         | PayPal         | Active         |2024-01-01 00:00:00 | 2024-08-14 00:00:00 |           0 |      149 |              5 |               84 |        4.5 |               22 |             19 |             3278 |          41 | NULL           | 36-50     |           1 |
+| CUST10683   | Customer 683   |   40 | Money Heist     | TV Show      | Sci-Fi         | France           | Basic       |    Tablet      | Debit Card     | Paused         |2024-11-18 00:00:00 | 2025-10-31 00:00:00 |        28.9 |      149 |             16 |              106 |        3.8 |               26 |              3 |             3874 |        57.9 | Medium         | 36-50     |           0 |
+| CUST10515   | Customer 515   |   44 | You             | TV Show      | Action         | Spain            | Premium       | Gaming Console | Credit Card    | Active         |2023-02-21 00:00:00 | 2023-06-18 00:00:00 |        27.6 |      649 |             10 |               24 |        2.6 |               27 |              9 |            17523 |        63.6 | Medium         | 36-50     |           1 |
+| CUST10366   | Customer 366   |   57 | The Witcher     | TV Show      | Comedy         | Canada           | Premium       |   Smart TV     | Credit Card    | Active         |2024-01-16 00:00:00 | 2025-06-09 00:00:00 |          32 |      649 |             10 |               78 |        3.2 |               15 |             20 |             9735 |          67 | Medium         | 51+       |           1 |
+| CUST10656   | Customer 656   |   42 | You             | Movie        | Unknown        | Germany          | Basic       | Mobile         | Credit Card    | Paused         |2023-10-31 00:00:00 | 2025-08-10 00:00:00 |        43.5 |      149 |             32 |               11 |        4.5 |               12 |              7 |             1788 |        62.5 | Medium         | 36-50     |           0 |
+| CUST10657   | Customer 657   |   22 | Squid Game      | TV Show   |    Documentary | Canada           | Premium       | Smart TV       | Credit Card    | Active         |2025-05-15 00:00:00 | 2025-09-11 00:00:00 |        42.3 |      649 |             19 |               11 |        2.8 |               12 |             23 |             7788 |        77.3 | Medium         | 18-25     |           1 |
+| CUST10530   |   Customer 530 |   61 | Elite           | Movie        | Drama          | Germany          | Standard       | Tablet         | Debit Card     | Paused         |2025-04-08 00:00:00 | 2026-05-21 00:00:00 |        19.4 |      499 |             14 |               91 |        3.5 |               15 |             23 |             7485 |        57.4 | Low            | 51+       |           0 |
+| CUST10322   | Customer 322   |   24 | Stranger Things | Movie        | Horror         | Canada           | Standard       | Smart TV       | Credit Card    | Active         |2022-09-28 00:00:00 | 2023-03-29 00:00:00 |        56.9 |      499 |             31 |              115 |          4 |                3 |             25 |             1497 |        84.9 | High           | 18-25     |           1 |
+| CUST10071   | Customer 71    |   18 | Elite           | TV Show      | Horror         |   United Kingdom | Standard       | Mobile         | PayPal         | Paused         |2025-09-27 00:00:00 | 2027-05-22 00:00:00 |          51 |      499 |             20 |               81 |        4.9 |               24 |              8 |            11976 |          83 | High           | 18-25     |           0 |
++-------------+----------------+------+-----------------+--------------+----------------+------------------+-------------------+----------------+----------------+----------------+---------------------+---------------------+-------------+-------------+----------------+------------------+------------+------------------+----------------+------------------+------------------+----------------+-----------+-------------+
+10 rows in set (0.025 sec)
+
+mysql> -- total customers
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> select count(*) as Total customers
+    -> from netflix_customers;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'customers
+from netflix_customers' at line 1
+mysql> select count(*) as Total customers
+    -> -- total customers^C
+mysql> select count(*) as Total_customers
+    -> from netflix_customers;
++-----------------+
+| Total_customers |
++-----------------+
+|             995 |
++-----------------+
+1 row in set (0.061 sec)
+
+mysql> -- active customers
+Query OK, 0 rows affected (0.009 sec)
+
+mysql> select count(*) as Active_Customers
+    -> from netflix_customers
+    -> where account_status = 'Active';
++------------------+
+| Active_Customers |
++------------------+
+|              705 |
++------------------+
+1 row in set (0.022 sec)
+
+mysql> -- customers by subscription plaan
+Query OK, 0 rows affected (0.003 sec)
+
+mysql> select subscription_plan,count(*) as Customers
+    -> from netflix_customers
+    -> group by subscription_plan
+    -> order by customers desc;
++-------------------+-----------+
+| subscription_plan | Customers |
++-------------------+-----------+
+| Premium           |       347 |
+| Standard          |       327 |
+| Basic             |       321 |
++-------------------+-----------+
+3 rows in set (0.251 sec)
+
+mysql> -- revenue by subscription plan
+Query OK, 0 rows affected (0.008 sec)
+
+mysql> select Subscription_Plan, SUM(Customer_Revenue) AS Revenue
+    -> from netflix_customers
+    -> group by Subscription_Plan
+    -> order by Revenue desc;
++-------------------+---------+
+| Subscription_Plan | Revenue |
++-------------------+---------+
+| Premium           | 3814822 |
+| Standard          | 2691606 |
+| Basic             |  796554 |
++-------------------+---------+
+3 rows in set (0.016 sec)
+
+mysql> -- popular genre
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> select Genre,count(*) AS Views
+    -> from netflix_customers
+    -> group by Genre
+    -> order by Views desc;
++-----------------+-------+
+| Genre           | Views |
++-----------------+-------+
+| Romance         |   123 |
+| Thriller        |   117 |
+| Sci-Fi          |   108 |
+| Drama           |   102 |
+| Action          |    98 |
+| Comedy          |    98 |
+| Crime           |    96 |
+| Documentary     |    92 |
+| Horror          |    85 |
+| Animation       |    64 |
+| Unknown         |     4 |
+|    Documentary  |     2 |
+|   Drama         |     1 |
+|   Sci-Fi        |     1 |
+|   Thriller      |     1 |
+|   Crime         |     1 |
+|   Drama         |     1 |
+|   Documentary   |     1 |
++-----------------+-------+
+18 rows in set (0.038 sec)
+
+mysql> -- country wise customers
+Query OK, 0 rows affected (0.005 sec)
+
+mysql> select Country, count(*) as Customers
+    -> from netflix_customers
+    -> group by Country
+    -> oreder by Customers;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'oreder by Customers' at line 4
+mysql> select Country, count(*) as Customers
+    ->     -> from netflix_customers
+    ->     -> group by Country
+    ->     -> oreder by Customers desc;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> from netflix_customers
+    -> group by Country
+    -> oreder by Customers des' at line 2
+mysql> select Country, count(*) as Customers
+    -> from netflix_customers
+    -> group by Country
+    -> order by Customers desc;
++------------------+-----------+
+| Country          | Customers |
++------------------+-----------+
+| Spain            |       107 |
+| United States    |       106 |
+| Canada           |       103 |
+| Germany          |       102 |
+| United Kingdom   |       100 |
+| Japan            |        98 |
+| France           |        97 |
+| South Korea      |        95 |
+| India            |        95 |
+| Australia        |        89 |
+|   United Kingdom |         1 |
+| NULL             |         1 |
+|   France         |         1 |
++------------------+-----------+
+13 rows in set (0.020 sec)
+
+mysql> -- device usage
+Query OK, 0 rows affected (0.008 sec)
+
+mysql> select Device, count(*) as Users
+    -> from netflix_customers
+    -> group by Device
+    -> order by Users desc;
++--------------------+-------+
+| Device             | Users |
++--------------------+-------+
+| Gaming Console     |   215 |
+| Smart TV           |   211 |
+| Tablet             |   199 |
+| Laptop             |   186 |
+| Mobile             |   173 |
+| Unknown            |     4 |
+|    Tablet          |     2 |
+|   Smart TV         |     2 |
+|   Gaming Console   |     1 |
+|   Mobile           |     1 |
+|   Laptop           |     1 |
++--------------------+-------+
+11 rows in set (0.025 sec)
+
+mysql> -- avg watch hours by plan
+Query OK, 0 rows affected (0.009 sec)
+
+mysql> select Subscription_Plan,ROUND(AVG(Watch_Hours),2) as AVG_Watch_Hours
+    -> from netflix_customers
+    -> group by Subscription_Plan;
++-------------------+-----------------+
+| Subscription_Plan | AVG_Watch_Hours |
++-------------------+-----------------+
+| Premium           |           42.07 |
+| Basic             |           44.45 |
+| Standard          |           41.35 |
++-------------------+-----------------+
+3 rows in set (0.061 sec)
+
+mysql> -- top 10 customers by revenue
+Query OK, 0 rows affected (0.007 sec)
+
+mysql> select Customer_Name,Customer_Revenue
+    -> from netflix_customers
+    -> order by Customer_Revenue desc
+    -> limit 10;
++---------------+------------------+
+| Customer_Name | Customer_Revenue |
++---------------+------------------+
+| Customer 603  |            19470 |
+| Customer 14   |            19470 |
+| Customer 256  |            19470 |
+| Customer 19   |            19470 |
+| Customer 910  |            19470 |
+| Customer 368  |            19470 |
+| Customer 965  |            19470 |
+| Customer 258  |            19470 |
+| Customer 836  |            19470 |
+| Customer 154  |            19470 |
++---------------+------------------+
+10 rows in set (0.038 sec)
+
+mysql> -- movies vs tv show
+Query OK, 0 rows affected (0.004 sec)
+
+mysql> select Content_Type,count(*) AS Total
+    -> from netflix_customers
+    -> group by Content_Type;
++--------------+-------+
+| Content_Type | Total |
++--------------+-------+
+| TV Show      |   506 |
+| Movie        |   485 |
+| TV Show      |     2 |
+|    TV Show   |     2 |
++--------------+-------+
+4 rows in set (0.035 sec)
+
+mysql> -- avg rating by genre
+Query OK, 0 rows affected (0.010 sec)
+
+mysql> select Genre,ROUND(AVG(Avg_Rating),2) AS Avg_Rating
+    -> from netflix_customers
+    -> group by Genre
+    -> order by Avg_Rating desc;
++-----------------+------------+
+| Genre           | Avg_Rating |
++-----------------+------------+
+|   Crime         |        4.7 |
+|   Documentary   |        4.7 |
+|   Sci-Fi        |        4.4 |
+|   Drama         |        4.4 |
+| Unknown         |        4.2 |
+|   Thriller      |        4.1 |
+| Animation       |       3.96 |
+| Horror          |       3.82 |
+| Comedy          |        3.8 |
+| Documentary     |       3.79 |
+| Sci-Fi          |       3.76 |
+| Romance         |       3.73 |
+| Drama           |        3.7 |
+| Thriller        |        3.7 |
+| Action          |       3.69 |
+| Crime           |       3.66 |
+|   Drama         |        3.4 |
+|    Documentary  |        2.8 |
++-----------------+------------+
+18 rows in set (0.041 sec)
+
+mysql> -- Account Status
+Query OK, 0 rows affected (0.008 sec)
+
+mysql> select Account_Status,count(*) AS Customers
+    -> from netflix_customers
+    -> group by Account_Status;
++----------------+-----------+
+| Account_Status | Customers |
++----------------+-----------+
+| Active         |       705 |
+| Paused         |        92 |
+| Cancelled      |       198 |
++----------------+-----------+
+3 rows in set (0.031 sec)
+
+mysql>
