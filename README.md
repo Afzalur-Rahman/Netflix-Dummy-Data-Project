@@ -1,8 +1,12 @@
-# Netflix-Dummy-Data-Project
-
-
-
 # Netflix Data Analytics Project 🎬
+
+## 📊 Power BI Dashboard Preview
+
+![BI Demo 1](bi%20demo%201.png)
+
+![BI Demo 2](bi%20demo%202.png)
+
+![BI Demo 3 Slicer](bi%20demo%203(slicer).png)
 
 A beginner-level end-to-end data analytics project completed by following a tutorial to gain practical experience with Python, SQL, and Power BI.
 
